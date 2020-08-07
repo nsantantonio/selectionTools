@@ -4,7 +4,7 @@
 # Unknown parents need to be set to 0 (zero)
 pedigreeToCCmatrix <- function(threeColPed){
   nInd <- nrow(threeColPed)
-  ccMat <- matrix(0, nInd, nInd)
+  ccMat <- matrix(0, nInd, nInd, dimnames = list(rownames(threeColPed), rownames(threeColPed)))
   # the very first individual in the pedigree has to be a founder
   ccMat[1, 1] <- 0.5
   for (prog in 2:nInd){
@@ -26,14 +26,15 @@ pedigreeToCCmatrix <- function(threeColPed){
     if (sire > 0 & dam > 0) ccSelf <- ccSelf + ccMat[sire, dam] / 2
     ccMat[prog, prog] <- ccSelf
   }
-  rownames(ccMat) <- colnames(ccMat) <- 1:nInd
+  # rownames(ccMat) <- colnames(ccMat) <- 1:nInd
   return(ccMat)
 }
 
 # Utility function for pedigreeToAmat. Since pedigreeToCCmatrix needs IDs
 # to refer directly to rows, if you have an ID matrix with character names,
 # this function converts to integer IDs that point to rows.
-convertNamesToRows <- function(nameMat){
+convertNamesToRows <- function(nameMat, unknown = "", sortped = FALSE){
+  nameMat[nameMat == unknown] <- "0"
   nameToRow <- 1:nrow(nameMat)
   names(nameToRow) <- nameMat[,1]
   parVecToRow <- function(parVec){
@@ -41,7 +42,9 @@ convertNamesToRows <- function(nameMat){
     rowID[parVec != "0"] <- nameToRow[parVec[parVec != "0"]]
     return(rowID)
   }
-  return(cbind(nameToRow, parVecToRow(nameMat[,2]), parVecToRow(nameMat[,3])))
+  parNum <- cbind(nameToRow, parVecToRow(nameMat[,2]), parVecToRow(nameMat[,3]))
+  if(sortped) parNum <- parNum[order(parNum[, 2], parNum[, 3], parNum[, 1]),]
+  return(parNum)
 }
 
 # Calculate GRM as (W %*% W^T) / sum(2pq)
