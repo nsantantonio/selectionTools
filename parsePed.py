@@ -11,6 +11,7 @@ parser.add_argument('-r', '--remove', nargs='*', help='patterns to be removed fr
 parser.add_argument('-m', '--missing', type=str, default = "", help='string to use for missing parents, default is empty string')
 parser.add_argument('-p', '--parents', help='print parents with no parents')
 parser.add_argument('-n', '--nested', help='parse nested pedigrees')
+# need to add function to not print parents of top / double crosses
 args = parser.parse_args()
 
 file = args.file
