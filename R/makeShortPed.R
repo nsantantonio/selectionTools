@@ -45,5 +45,5 @@ makeShortPed <- function(tr) {
 	incPed <- do.call(rbind, pedL)
 	all(incPed[,1] == SRWIncreases$Line)
 
-	SRWIncreases$shortPedigree <- makePurdy(incPed)
+	SRWIncreases$shortPedigree <- pedToPurdy(incPed)
 }
