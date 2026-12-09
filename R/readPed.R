@@ -3,7 +3,7 @@
 #' function to (do something)
 #'
 #' @param fileName [value]
-#' @param sep [value]. Default is "\t"
+#' @param sep field separator. Default is \code{"\\t"} (tab)
 #' @param makeParentRecords [value]. Default is TRUE
 #' @param rmws [value]. Default is TRUE
 #' @param orderFounders [value]. Default is TRUE
