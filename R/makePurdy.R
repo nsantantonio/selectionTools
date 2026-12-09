@@ -1,4 +1,4 @@
-#' makePurdy function
+#' pedToPurdy function
 #'
 #' function to (do something)
 #'
@@ -8,7 +8,7 @@
 #' @details [fill in details here]
 #' @examples # none
 #' @export
-makePurdy <- function(ped, addSpace = TRUE){
+pedToPurdy <- function(ped, addSpace = TRUE){
 # ped = incPed
 	if(addSpace) space <- " " else space <- ""
 	join <- NULL
