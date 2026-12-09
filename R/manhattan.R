@@ -51,5 +51,6 @@ manhattan <- function(pvals, cumpos = FALSE, alpha = 0.05, transparent = "4D", c
 	# plot(pvals[[pos]], pvals$pval, col = pvals$col, bg = paste0(pvals$col, transparent), pch = 21, cex = 1, xaxt = "n")
 	bonf <- alpha / nrow(pvals)
 	abline(h = -log10(bonf))
+	labPos <- tapply(pvals[[pos]], pvals$chrom, function(x) (max(x) + min(x)) / 2)
 	axis(1, at = labPos, labels = names(labPos))
 }
