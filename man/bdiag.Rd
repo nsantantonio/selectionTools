@@ -6,6 +6,9 @@
 \usage{
 bdiag(...)
 }
+\arguments{
+\item{...}{[value]}
+}
 \value{
 [value]
 }
