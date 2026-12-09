@@ -1,5 +1,9 @@
 Package: selectionTools
+Title: Pedigree and Selection Utilities for the VT Small Grains Program
 Version: 0.1
-Author: Nicholas Santantonio <ns722@cornell.edu>
+Authors@R: person("Nicholas", "Santantonio", email = "nsant@vt.edu", role = c("aut", "cre"))
+Description: Pedigree parsing, coancestry and relationship matrices, and helpers used in selection decisions.
+License: GPL-3
+Imports: igraph
 Encoding: UTF-8
 Config/roxygen2/version: 8.0.0
