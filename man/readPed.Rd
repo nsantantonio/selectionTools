@@ -17,7 +17,7 @@ readPed(
 \arguments{
 \item{fileName}{[value]}
 
-\item{sep}{[value]. Default is "\t"}
+\item{sep}{field separator. Default is \code{"\\t"} (tab)}
 
 \item{makeParentRecords}{[value]. Default is TRUE}
 
